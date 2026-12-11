@@ -4,4 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+
+  server: {
+    allowedHosts: ["diagram-tumble-commodore.ngrok-free.dev"],
+  },
 });

@@ -1,5 +1,7 @@
 import "./App.css";
+
 import Projects from "./Projects";
+import FormTosheet from "./Sheets.jsx";
 import profileImage from "./assets/profile.jpg";
 
 import {
@@ -92,21 +94,21 @@ function App() {
     <div className="min-h-screen bg-gray-50 text-gray-900">
       {/* HERO SECTION */}
       <section className="bg-black text-white px-6 py-16 md:px-16">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-12">
           <img
             src={profileImage}
             alt="Akshay Goud"
-            className="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-white shadow-xl"
+            className="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-white shadow-xl"
           />
 
           <div className="text-center md:text-left">
-            <p className="text-xl text-gray-300 mb-3">Hi, I am</p>
+            <p className="text-lg sm:text-xl text-gray-300 mb-3">Hi, I am</p>
 
-            <h1 className="text-4xl md:text-6xl font-bold mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4">
               Edigi Akshay Goud
             </h1>
 
-            <h2 className="text-xl md:text-2xl text-blue-400">
+            <h2 className="text-lg sm:text-xl md:text-2xl text-blue-400">
               Aspiring Full-Stack Developer
             </h2>
 
@@ -115,6 +117,7 @@ function App() {
                 href="https://github.com/akshaygoud2047"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="GitHub"
               >
                 <FaGithub className="text-3xl hover:text-blue-400 transition" />
               </a>
@@ -123,6 +126,7 @@ function App() {
                 href="http://www.linkedin.com/in/edigiakshay"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="LinkedIn"
               >
                 <FaLinkedin className="text-3xl hover:text-blue-400 transition" />
               </a>
@@ -135,7 +139,7 @@ function App() {
       <section id="about" className="py-16 px-6 max-w-5xl mx-auto">
         <SectionTitle title="ABOUT ME" />
 
-        <p className="text-gray-600 text-lg leading-8 text-center mt-8">
+        <p className="text-gray-600 text-base sm:text-lg leading-8 text-center mt-8">
           I'm Akshay Goud, a Computer Science and Engineering student
           specializing in IoT at ACE Engineering College. I'm an aspiring
           Full-Stack Developer passionate about building responsive and
@@ -184,11 +188,11 @@ function App() {
       <section id="education" className="py-16 px-6 max-w-5xl mx-auto">
         <SectionTitle title="EDUCATION" />
 
-        <div className="mt-10 p-8 bg-white border border-gray-200 rounded-xl shadow-sm">
-          <div className="flex items-center gap-4 mb-4">
+        <div className="mt-10 p-6 sm:p-8 bg-white border border-gray-200 rounded-xl shadow-sm">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
             <MdSchool className="text-4xl text-blue-600" />
 
-            <h3 className="text-2xl font-bold">
+            <h3 className="text-xl sm:text-2xl font-bold">
               B.Tech - Computer Science and Engineering (IoT)
             </h3>
           </div>
@@ -233,33 +237,36 @@ function App() {
       </section>
 
       {/* CONTACT SECTION */}
-      <section id="contact" className="bg-black text-white py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <SectionTitle title="CONTACT ME" dark />
+      <section
+        id="contact"
+        className="bg-[#f5f5f3] text-gray-900 py-16 px-4 sm:px-6"
+      >
+        <div className="max-w-6xl mx-auto">
+          <SectionTitle title="CONTACT ME" />
 
-          <div className="mt-10 flex flex-col items-center gap-6">
+          {/* CONTACT DETAILS */}
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-5 sm:gap-10 mt-10 mb-12">
             <a
               href="mailto:edigiakshaygoud@gmail.com"
-              className="flex items-center gap-4 text-lg hover:text-blue-400 transition"
+              className="flex items-center gap-3 text-base sm:text-lg hover:text-blue-600 transition break-all"
             >
-              <MdEmail className="text-3xl" />
+              <MdEmail className="text-2xl sm:text-3xl shrink-0" />
               edigiakshaygoud@gmail.com
             </a>
 
-            <a
-              href="tel:6281249608"
-              className="flex items-center gap-4 text-lg hover:text-blue-400 transition"
-            >
-              <MdPhone className="text-3xl" />
-              6281249608
-            </a>
+            
           </div>
+
+          {/* GOOGLE SHEETS CONTACT FORM */}
+          <FormTosheet />
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-gray-950 text-gray-400 text-center py-5">
-        <p>© 2026 Akshay Goud. All Rights Reserved.</p>
+      <footer className="bg-gray-950 text-gray-400 text-center py-6 px-4">
+        <p className="text-sm sm:text-base">
+          © 2026 Akshay Goud. All Rights Reserved.
+        </p>
       </footer>
     </div>
   );
@@ -270,7 +277,7 @@ function SectionTitle({ title, dark = false }) {
   return (
     <div className="text-center">
       <h2
-        className={`inline-block text-2xl md:text-3xl font-bold tracking-widest border-b-4 pb-3 ${
+        className={`inline-block text-2xl sm:text-3xl font-bold tracking-widest border-b-4 pb-3 ${
           dark ? "text-white border-blue-400" : "text-black border-blue-600"
         }`}
       >
